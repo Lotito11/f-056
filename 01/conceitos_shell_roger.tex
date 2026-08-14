@@ -1,0 +1,105 @@
+\documentclass[12pt,a4paper]{article}
+
+% --- Pacotes de Idioma e Codificação ---
+\usepackage[utf8]{inputenc}
+\usepackage[brazilian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% --- Bibliografia com BibLaTeX ---
+\usepackage[backend=biber, style=abnt]{biblatex}
+\addbibresource{referencias.bib}
+
+% --- Layout e Geometria ---
+\usepackage[top=2.5cm, bottom=2.5cm, left=3cm, right=2.5cm]{geometry}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+% --- Cores e Estilização ---
+\usepackage{xcolor}
+\definecolor{primary}{RGB}{33, 37, 41}
+\definecolor{accent}{RGB}{0, 102, 204}
+\definecolor{codebg}{RGB}{245, 247, 250}
+\definecolor{framecolor}{RGB}{220, 225, 230}
+\definecolor{commentgreen}{RGB}{40, 140, 60}
+
+% --- Pacote para Código-Fonte ---
+\usepackage{listings}
+
+\lstdefinestyle{shellstyle}{
+    language=bash,
+    backgroundcolor=\color{codebg},
+    commentstyle=\color{commentgreen}\itshape,
+    keywordstyle=\color{accent}\bfseries,
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{purple},
+    basicstyle=\ttfamily\small\color{primary},
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=none,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2,
+    frame=single,
+    rulecolor=\color{framecolor},
+    frameround=tttt
+}
+
+\lstset{style=shellstyle}
+
+% --- Título e Cabeçalho ---
+\title{\textbf{\Large Conceitos Fundamentais de Shell e Shell Scripting}}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{O que é um Shell?}
+
+A palavra \textbf{Shell} significa \textit{concha} ou \textit{casca}. No contexto do desenvolvimento e do uso de sistemas operacionais, o shell pode ser um terminal de comandos ou uma interface gráfica --- esta última, geralmente, mais amigável e fácil de utilizar \cite{datacamp2024shell}.
+
+Na informática, um shell é um programa (\textit{software}) que expõe os serviços e recursos de um sistema operacional para um usuário ou para outros programas. Eles se dividem basicamente em dois tipos:
+
+\begin{itemize}
+    \item \textbf{CLI} (\textit{Command Line Interface} --- Interface de Linha de Comando);
+    \item \textbf{GUI} (\textit{Graphical User Interface} --- Interface Gráfica de Usuário).
+\end{itemize}
+
+Um exemplo de GUI é o \textbf{Windows Shell}, que provê uma série de ferramentas para o usuário gerenciar as funções e arquivos do sistema operacional. Aplicativos específicos também podem atuar como shell; é o caso do \textit{Explorador de Arquivos} no Windows e, no Linux, do seu equivalente \textbf{GNOME Shell}. No ambiente Linux, inclusive, as aplicações costumam funcionar com diferentes shells, sejam eles gráficos ou via linha de comando \cite{mariano2024shell}.
+
+\section{Terminal, Interpretador e O Bash}
+
+O uso mais comum e popular da palavra \textit{shell} refere-se ao \textbf{terminal}. O shell recebe as informações e instruções digitadas pelo usuário, interpreta-as e aciona os programas correspondentes, possuindo uma sintaxe própria de comandos.
+
+Em suma, o shell nada mais é do que um programa interpretador de comandos utilizado para alcançar determinado objetivo. O \textbf{Bash} (\textit{Bourne Again Shell}) costuma ser o mais popular e amplamente utilizado entre eles.
+
+\section{Shell Scripts}
+
+Os \textbf{Shell Scripts} são arquivos de texto que contêm uma sequência de comandos que o usuário deseja executar de forma automatizada. Todo arquivo de shell script deve iniciar com um identificador específico chamado \textbf{Shebang} (\texttt{\#!/bin/bash}), que indica ao sistema operacional qual interpretador deve ser utilizado para executar aqueles comandos \cite{mariano2024shell}.
+
+\subsection{Exemplo Prático}
+
+Abaixo está um exemplo de código simples em Shell Script:
+
+\begin{lstlisting}[caption={Exemplo de script para atualização de repositórios}]
+#!/bin/bash
+
+sudo apt update
+\end{lstlisting}
+
+Neste exemplo, o script solicita ao sistema a atualização da lista de repositórios de pacotes de softwares.
+
+\section{Considerações Finais}
+
+Os shell scripts costumam utilizar a extensão \texttt{.sh}. Embora o uso da extensão seja opcional nos sistemas Unix/Linux, ela facilita a identificação e a organização dos arquivos \cite{mariano2024shell}. 
+
+Tudo o que pode ser realizado diretamente no terminal pode ser transformado em um script executável, o que otimiza significativamente a rotina de trabalho e simplifica a execução de tarefas repetitivas ou exaustivas.
+
+\printbibliography
+
+\end{document}
